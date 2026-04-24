@@ -1,0 +1,98 @@
+2026-04-20 23:49:27,555 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-20 23:49:27,555 INFO [33mPress CTRL+C to quit[0m
+2026-04-20 23:49:42,905 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-20 23:49:42,906 INFO [33mPress CTRL+C to quit[0m
+2026-04-20 23:50:14,845 INFO 127.0.0.1 - - [20/Apr/2026 23:50:14] "GET / HTTP/1.1" 200 -
+2026-04-20 23:50:14,965 INFO 127.0.0.1 - - [20/Apr/2026 23:50:14] "GET / HTTP/1.1" 200 -
+2026-04-20 23:50:15,075 INFO 127.0.0.1 - - [20/Apr/2026 23:50:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-20 23:50:24,338 INFO 127.0.0.1 - - [20/Apr/2026 23:50:24] "GET /login HTTP/1.1" 200 -
+2026-04-20 23:50:54,280 INFO 127.0.0.1 - - [20/Apr/2026 23:50:54] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-04-20 23:50:54,313 INFO 127.0.0.1 - - [20/Apr/2026 23:50:54] "GET /admin HTTP/1.1" 200 -
+2026-04-20 23:51:36,911 INFO 127.0.0.1 - - [20/Apr/2026 23:51:36] "GET /admin/historial HTTP/1.1" 200 -
+2026-04-20 23:51:41,035 INFO 127.0.0.1 - - [20/Apr/2026 23:51:41] "GET / HTTP/1.1" 200 -
+2026-04-21 00:17:53,788 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-21 00:17:53,788 INFO [33mPress CTRL+C to quit[0m
+2026-04-21 00:18:24,084 INFO 127.0.0.1 - - [21/Apr/2026 00:18:24] "GET / HTTP/1.1" 200 -
+2026-04-21 00:18:28,789 INFO 127.0.0.1 - - [21/Apr/2026 00:18:28] "[32mGET /login HTTP/1.1[0m" 302 -
+2026-04-21 00:18:28,809 INFO 127.0.0.1 - - [21/Apr/2026 00:18:28] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:18:30,973 INFO 127.0.0.1 - - [21/Apr/2026 00:18:30] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-04-21 00:18:30,980 INFO 127.0.0.1 - - [21/Apr/2026 00:18:30] "GET / HTTP/1.1" 200 -
+2026-04-21 00:18:33,890 INFO 127.0.0.1 - - [21/Apr/2026 00:18:33] "GET /login HTTP/1.1" 200 -
+2026-04-21 00:18:40,892 INFO 127.0.0.1 - - [21/Apr/2026 00:18:40] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-04-21 00:18:40,900 INFO 127.0.0.1 - - [21/Apr/2026 00:18:40] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:19:22,829 INFO 127.0.0.1 - - [21/Apr/2026 00:19:22] "[32mPOST /admin/subir HTTP/1.1[0m" 302 -
+2026-04-21 00:19:22,836 INFO 127.0.0.1 - - [21/Apr/2026 00:19:22] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:19:22,897 INFO 127.0.0.1 - - [21/Apr/2026 00:19:22] "GET /static/uploads/R.jpeg HTTP/1.1" 200 -
+2026-04-21 00:19:25,105 INFO 127.0.0.1 - - [21/Apr/2026 00:19:25] "[32mGET /admin/eliminar/9 HTTP/1.1[0m" 302 -
+2026-04-21 00:19:25,115 INFO 127.0.0.1 - - [21/Apr/2026 00:19:25] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:19:40,465 INFO 127.0.0.1 - - [21/Apr/2026 00:19:40] "[32mPOST /admin/subir HTTP/1.1[0m" 302 -
+2026-04-21 00:19:40,472 INFO 127.0.0.1 - - [21/Apr/2026 00:19:40] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:19:40,493 INFO 127.0.0.1 - - [21/Apr/2026 00:19:40] "GET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1" 200 -
+2026-04-21 00:19:41,667 INFO 127.0.0.1 - - [21/Apr/2026 00:19:41] "GET /admin/historial HTTP/1.1" 200 -
+2026-04-21 00:19:43,627 INFO 127.0.0.1 - - [21/Apr/2026 00:19:43] "GET / HTTP/1.1" 200 -
+2026-04-21 00:19:43,673 INFO 127.0.0.1 - - [21/Apr/2026 00:19:43] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:19:46,112 INFO 127.0.0.1 - - [21/Apr/2026 00:19:46] "GET /static/uploads/loco_3.jpeg HTTP/1.1" 200 -
+2026-04-21 00:19:46,117 INFO 127.0.0.1 - - [21/Apr/2026 00:19:46] "GET /static/uploads/rodrigo_sanchez_yana_ANVERSO.jpg HTTP/1.1" 200 -
+2026-04-21 00:19:49,369 INFO 127.0.0.1 - - [21/Apr/2026 00:19:49] "GET /?q=&categoria=Ropa%20interior HTTP/1.1" 200 -
+2026-04-21 00:19:49,401 INFO 127.0.0.1 - - [21/Apr/2026 00:19:49] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:19:50,169 INFO 127.0.0.1 - - [21/Apr/2026 00:19:50] "GET /?q= HTTP/1.1" 200 -
+2026-04-21 00:19:50,196 INFO 127.0.0.1 - - [21/Apr/2026 00:19:50] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:19:54,594 INFO 127.0.0.1 - - [21/Apr/2026 00:19:54] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:19:54,610 INFO 127.0.0.1 - - [21/Apr/2026 00:19:54] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:19:56,910 INFO 127.0.0.1 - - [21/Apr/2026 00:19:56] "[32mGET /admin/eliminar/10 HTTP/1.1[0m" 302 -
+2026-04-21 00:19:56,917 INFO 127.0.0.1 - - [21/Apr/2026 00:19:56] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:23:32,904 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-21 00:23:32,905 INFO [33mPress CTRL+C to quit[0m
+2026-04-21 00:23:36,480 INFO 127.0.0.1 - - [21/Apr/2026 00:23:36] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:23:54,712 INFO 127.0.0.1 - - [21/Apr/2026 00:23:54] "[32mPOST /admin/subir HTTP/1.1[0m" 302 -
+2026-04-21 00:23:54,719 INFO 127.0.0.1 - - [21/Apr/2026 00:23:54] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:23:54,781 INFO 127.0.0.1 - - [21/Apr/2026 00:23:54] "GET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1" 200 -
+2026-04-21 00:23:56,352 INFO 127.0.0.1 - - [21/Apr/2026 00:23:56] "GET /admin/historial HTTP/1.1" 200 -
+2026-04-21 00:23:58,160 INFO 127.0.0.1 - - [21/Apr/2026 00:23:58] "GET / HTTP/1.1" 200 -
+2026-04-21 00:23:58,189 INFO 127.0.0.1 - - [21/Apr/2026 00:23:58] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:23:59,454 INFO 127.0.0.1 - - [21/Apr/2026 00:23:59] "GET /?q=&categoria=Busos HTTP/1.1" 200 -
+2026-04-21 00:23:59,480 INFO 127.0.0.1 - - [21/Apr/2026 00:23:59] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:24:00,735 INFO 127.0.0.1 - - [21/Apr/2026 00:24:00] "GET /?q= HTTP/1.1" 200 -
+2026-04-21 00:24:00,769 INFO 127.0.0.1 - - [21/Apr/2026 00:24:00] "[36mGET /static/uploads/rodrigo_sanchez_yana_REVERSO.jpg HTTP/1.1[0m" 304 -
+2026-04-21 00:24:05,012 INFO 127.0.0.1 - - [21/Apr/2026 00:24:05] "GET /?q=/login HTTP/1.1" 200 -
+2026-04-21 00:24:10,311 INFO 127.0.0.1 - - [21/Apr/2026 00:24:10] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:24:12,204 INFO 127.0.0.1 - - [21/Apr/2026 00:24:12] "[32mGET /admin/eliminar/11 HTTP/1.1[0m" 302 -
+2026-04-21 00:24:12,211 INFO 127.0.0.1 - - [21/Apr/2026 00:24:12] "GET /admin HTTP/1.1" 200 -
+2026-04-21 00:24:13,692 INFO 127.0.0.1 - - [21/Apr/2026 00:24:13] "GET / HTTP/1.1" 200 -
+2026-04-21 00:24:15,029 INFO 127.0.0.1 - - [21/Apr/2026 00:24:15] "GET /admin HTTP/1.1" 200 -
+2026-04-21 02:25:51,862 INFO 127.0.0.1 - - [21/Apr/2026 02:25:51] "GET / HTTP/1.1" 200 -
+2026-04-21 02:25:52,134 INFO 127.0.0.1 - - [21/Apr/2026 02:25:52] "GET / HTTP/1.1" 200 -
+2026-04-21 02:26:08,833 INFO 127.0.0.1 - - [21/Apr/2026 02:26:08] "GET /admin HTTP/1.1" 200 -
+2026-04-21 02:26:10,842 INFO 127.0.0.1 - - [21/Apr/2026 02:26:10] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-04-21 02:26:10,850 INFO 127.0.0.1 - - [21/Apr/2026 02:26:10] "GET / HTTP/1.1" 200 -
+2026-04-21 02:26:14,021 INFO 127.0.0.1 - - [21/Apr/2026 02:26:14] "[32mGET /admin HTTP/1.1[0m" 302 -
+2026-04-21 02:26:14,031 INFO 127.0.0.1 - - [21/Apr/2026 02:26:14] "GET /login HTTP/1.1" 200 -
+2026-04-21 02:26:18,404 INFO 127.0.0.1 - - [21/Apr/2026 02:26:18] "[32mGET /admin HTTP/1.1[0m" 302 -
+2026-04-21 02:26:18,408 INFO 127.0.0.1 - - [21/Apr/2026 02:26:18] "GET /login HTTP/1.1" 200 -
+2026-04-21 02:26:20,467 INFO 127.0.0.1 - - [21/Apr/2026 02:26:20] "[31m[1mGET /admin/subir HTTP/1.1[0m" 405 -
+2026-04-21 02:26:33,395 INFO 127.0.0.1 - - [21/Apr/2026 02:26:33] "[32mGET /admin HTTP/1.1[0m" 302 -
+2026-04-21 02:26:33,400 INFO 127.0.0.1 - - [21/Apr/2026 02:26:33] "GET /login HTTP/1.1" 200 -
+2026-04-21 02:26:41,442 INFO 127.0.0.1 - - [21/Apr/2026 02:26:41] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-04-21 02:26:41,449 INFO 127.0.0.1 - - [21/Apr/2026 02:26:41] "GET /admin HTTP/1.1" 200 -
+2026-04-21 02:26:45,069 INFO 127.0.0.1 - - [21/Apr/2026 02:26:45] "[31m[1mGET /admin/subir HTTP/1.1[0m" 405 -
+2026-04-21 02:27:43,721 INFO 127.0.0.1 - - [21/Apr/2026 02:27:43] "GET /admin HTTP/1.1" 200 -
+2026-04-21 02:34:23,062 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-21 02:34:23,062 INFO [33mPress CTRL+C to quit[0m
+2026-04-21 02:34:25,387 INFO 127.0.0.1 - - [21/Apr/2026 02:34:25] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-04-21 02:34:27,031 INFO 127.0.0.1 - - [21/Apr/2026 02:34:27] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-04-21 02:34:32,158 INFO 127.0.0.1 - - [21/Apr/2026 02:34:32] "[33mGET /gestion.interna HTTP/1.1[0m" 404 -
+2026-04-21 02:34:34,105 INFO 127.0.0.1 - - [21/Apr/2026 02:34:34] "[33mGET /gestion.interna HTTP/1.1[0m" 404 -
+2026-04-21 02:34:41,858 INFO 127.0.0.1 - - [21/Apr/2026 02:34:41] "GET /gestion-interna HTTP/1.1" 200 -
+2026-04-21 02:34:47,751 INFO 127.0.0.1 - - [21/Apr/2026 02:34:47] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-04-21 02:34:48,285 INFO 127.0.0.1 - - [21/Apr/2026 02:34:48] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-04-21 02:34:58,621 INFO 127.0.0.1 - - [21/Apr/2026 02:34:58] "GET /gestion-interna HTTP/1.1" 200 -
+2026-04-21 02:35:27,233 INFO 127.0.0.1 - - [21/Apr/2026 02:35:27] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-04-21 02:35:27,293 INFO 127.0.0.1 - - [21/Apr/2026 02:35:27] "GET / HTTP/1.1" 200 -
+2026-04-21 02:35:30,178 INFO 127.0.0.1 - - [21/Apr/2026 02:35:30] "GET /login HTTP/1.1" 200 -
+2026-04-21 02:35:39,587 INFO 127.0.0.1 - - [21/Apr/2026 02:35:39] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-04-21 02:35:39,594 INFO 127.0.0.1 - - [21/Apr/2026 02:35:39] "GET /gestion-interna HTTP/1.1" 200 -
