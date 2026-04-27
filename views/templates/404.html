@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Página no encontrada</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .numero { font-size: 8rem; font-weight: 900; opacity: .15; line-height: 1; }
+        .emoji  { font-size: 4rem; margin: -20px 0 16px; }
+        h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        p  { opacity: .7; margin-bottom: 32px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: white;
+            color: #0f3460;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: opacity .2s;
+        }
+        .btn:hover { opacity: .85; }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="numero">404</div>
+        <div class="emoji">🧺</div>
+        <h1>Página no encontrada</h1>
+        <p>La prenda que buscas no existe o fue removida.</p>
+        <a href="/" class="btn">← Volver al catálogo</a>
+    </div>
+</body>
+</html>

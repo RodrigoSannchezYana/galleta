@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Producto</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; }
+
+        nav {
+            background: #0f3460; color: white; padding: 14px 28px;
+            display: flex; align-items: center; gap: 28px;
+        }
+        nav .nav-links { display: flex; gap: 18px; }
+        nav .nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: 0.9rem; }
+        nav .nav-links a:hover { color: white; }
+        nav .nav-title { margin-left: auto; font-size: 1.1rem; font-weight: 700; opacity: .85; }
+
+        .page { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+
+        .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 1px 6px rgba(0,0,0,.08); margin-bottom: 20px; }
+        .card h2 { font-size: 1.1rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #f1f5f9; }
+
+        .fotos-actuales { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .foto-item { position: relative; }
+        .foto-item img {
+            width: 90px; height: 90px; object-fit: cover;
+            border-radius: 8px; border: 2px solid #e2e8f0; display: block;
+        }
+        .foto-item.principal img { border-color: #0f3460; }
+        .foto-badge {
+            position: absolute; bottom: 4px; left: 4px;
+            background: #0f3460; color: white; font-size: 0.6rem; font-weight: 700;
+            padding: 2px 6px; border-radius: 4px;
+        }
+        .foto-del {
+            position: absolute; top: -6px; right: -6px;
+            background: #ef4444; color: white; border-radius: 50%;
+            width: 20px; height: 20px; display: flex; align-items: center;
+            justify-content: center; font-size: 0.7rem; font-weight: 700;
+            text-decoration: none; line-height: 1;
+        }
+        .foto-del:hover { background: #dc2626; }
+
+        label { display: block; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 5px; }
+        .hint { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+
+        input[type="text"], input[type="number"], input[type="file"],
+        select, textarea {
+            width: 100%; padding: 10px 12px; border: 1.5px solid #e2e8f0;
+            border-radius: 8px; font-size: 0.95rem; outline: none;
+            transition: border-color .2s; background: #f8fafc; font-family: inherit; margin-bottom: 16px;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #0f3460; background: white; }
+        select:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+        textarea { resize: vertical; min-height: 80px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        /* Aviso de auditoría */
+        .audit-notice {
+            background: #fff7ed; border: 1.5px solid #fed7aa;
+            border-radius: 8px; padding: 12px 16px; font-size: 0.85rem;
+            color: #9a3412; margin-bottom: 16px; display: flex; gap: 8px; align-items: flex-start;
+        }
+
+        .actions { display: flex; gap: 12px; margin-top: 8px; }
+        .btn {
+            padding: 11px 24px; border: none; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: opacity .2s; text-decoration: none; display: inline-block;
+        }
+        .btn:hover { opacity: .85; }
+        .btn-primary { background: #0f3460; color: white; }
+        .btn-outline { background: transparent; color: #64748b; border: 1.5px solid #e2e8f0; }
+
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-links">
+        <a href="/admin">← Panel Admin</a>
+        <a href="/">Ver catálogo</a>
+    </div>
+    <span class="nav-title">✏️ Editar Producto</span>
+</nav>
+
+<div class="page">
+
+    <!-- ── Fotos actuales ── -->
+    <div class="card">
+        <h2>🖼️ Fotos actuales</h2>
+        <div class="fotos-actuales">
+            {% for f in fotos %}
+            <div class="foto-item {% if f.es_principal %}principal{% endif %}">
+                <img src="{{ url_for('static', filename='uploads/' + f.foto_ruta) }}" alt="Foto {{ loop.index }}">
+                {% if f.es_principal %}<span class="foto-badge">PRINCIPAL</span>{% endif %}
+                {% if fotos|length > 1 %}
+                <a href="/admin/foto/eliminar/{{ f.id_foto }}"
+                   class="foto-del"
+                   onclick="return confirm('¿Eliminar esta foto?')">✕</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <p class="hint">Borde azul = foto principal. El botón ✕ elimina individualmente (solo si hay más de una).</p>
+    </div>
+
+    <!-- ── Formulario ── -->
+    <div class="card">
+        <h2>Producto #{{ producto.id_producto }} — {{ producto.nombre }}</h2>
+
+        {% if producto.estado == 'vendido' %}
+        <div class="audit-notice">
+            🔒 <span>Este producto está <strong>vendido</strong>. Puedes editar sus datos, pero el estado no puede volver a "disponible".</span>
+        </div>
+        {% endif %}
+
+        <form action="/gestion-interna/editar/{{ producto.id_producto }}" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-row">
+                <div>
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" value="{{ producto.nombre }}" required>
+                </div>
+                <div>
+                    <label>Precio (Bs.)</label>
+                    <input type="number" step="0.01" name="precio" value="{{ producto.precio }}" required>
+                </div>
+                <div>
+                    <label>Referencia / Modelo</label>
+                    <input type="text" name="referencia" value="{{ producto.referencia }}">
+                </div>
+                <div>
+                    <label>Categoría</label>
+                    <select name="categoria">
+                        {% set cats = ['Sudaderas','Canguros','Poleras','Busos','Pantalones','chamarras','Otros'] %}
+                        <option value="">Sin categoría</option>
+                        {% for c in cats %}
+                        <option value="{{ c }}" {% if producto.categoria == c %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>Estado</label>
+                    {% if producto.estado == 'vendido' %}
+                    <!-- Vendido: bloqueado. Hidden envía el valor real al servidor -->
+                    <input type="hidden" name="estado" value="vendido">
+                    <select disabled>
+                        <option selected>🔒 Vendido (no reversible)</option>
+                    </select>
+                    {% else %}
+                    <select name="estado">
+                        <option value="disponible" selected>Disponible</option>
+                        <option value="vendido">Vendido</option>
+                    </select>
+                    {% endif %}
+                </div>
+                <div>
+                    <label>📸 Reemplazar foto principal (opcional)</label>
+                    <input type="file" name="foto_principal" accept="image/*">
+                </div>
+                <div style="grid-column:1/-1">
+                    <label>🖼️ Agregar fotos adicionales (opcional, múltiple)</label>
+                    <input type="file" name="fotos_extra" accept="image/*" multiple>
+                    <p class="hint">Se agregan a las existentes. Usa Ctrl o Cmd para seleccionar varias.</p>
+                </div>
+            </div>
+
+            <label>Descripción</label>
+            <textarea name="descripcion">{{ producto.descripcion or '' }}</textarea>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                <a href="/admin" class="btn btn-outline">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

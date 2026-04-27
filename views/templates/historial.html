@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Ventas</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; }
+
+        nav {
+            background: #0f3460; color: white; padding: 14px 28px;
+            display: flex; align-items: center; gap: 28px;
+        }
+        nav .nav-links { display: flex; gap: 18px; }
+        nav .nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: 0.9rem; }
+        nav .nav-links a:hover { color: white; }
+        nav .nav-title { margin-left: auto; font-size: 1.1rem; font-weight: 700; opacity: .85; }
+
+        .page { max-width: 1000px; margin: 32px auto; padding: 0 20px; }
+
+        /* ── Estadísticas del DÍA ── */
+        .dia-label {
+            font-size: 0.8rem; font-weight: 700; color: #64748b;
+            text-transform: uppercase; letter-spacing: .05em;
+            margin-bottom: 10px;
+        }
+        .resumen {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px; margin-bottom: 28px;
+        }
+        .stat-card {
+            background: white; border-radius: 12px; padding: 20px 24px;
+            box-shadow: 0 1px 6px rgba(0,0,0,.07); text-align: center;
+        }
+        .stat-card .valor { font-size: 2rem; font-weight: 800; color: #0f3460; }
+        .stat-card .label { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+        .stat-card.hoy { border-top: 3px solid #0f3460; }
+
+        /* ── Toolbar ── */
+        .toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+        .btn-print {
+            padding: 10px 22px; background: #0f3460; color: white; border: none;
+            border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+        }
+        .btn-print:hover { opacity: .85; }
+
+        /* ── Tabla ── */
+        .section {
+            background: white; border-radius: 12px; padding: 28px;
+            box-shadow: 0 1px 6px rgba(0,0,0,.07);
+        }
+        .section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th {
+            background: #f8fafc; padding: 12px 10px; text-align: left;
+            font-size: 0.8rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+        }
+        td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        td img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .empty-row { text-align: center; color: #94a3b8; padding: 40px; }
+
+        @media (max-width: 600px) {
+            table thead { display: none; }
+            td { display: flex; align-items: center; gap: 10px; padding: 8px 4px; }
+            td::before { content: attr(data-label); font-weight: 600; color: #64748b; min-width: 90px; font-size: 0.8rem; }
+            tr { display: block; border-bottom: 2px solid #f1f5f9; padding: 10px 0; }
+        }
+
+        /* ── PRINT ── */
+        @media print {
+            body { background: white; font-size: 12px; }
+            nav, .toolbar, .dia-label { display: none !important; }
+            .resumen { grid-template-columns: repeat(3, 1fr); }
+            .stat-card { box-shadow: none; border: 1px solid #e2e8f0; }
+            .page { margin: 0; padding: 0; max-width: 100%; }
+            .section { box-shadow: none; border-radius: 0; padding: 0; }
+            .section h2 { border-bottom: 2px solid #000; margin-bottom: 12px; }
+            table { font-size: 11px; }
+            th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            td img { display: none; }
+            tr { page-break-inside: avoid; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 20px; }
+            .print-header h1 { font-size: 1.3rem; }
+            .print-header p { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+            .print-footer { display: block !important; text-align: center; margin-top: 20px; font-size: 0.8rem; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+            .print-totales { display: block !important; text-align: right; font-weight: 700; margin-top: 12px; }
+        }
+        .print-header, .print-footer, .print-totales { display: none; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-links">
+        <a href="/gestion-interna">← Panel Admin</a>
+        <a href="/">Ver catálogo</a>
+        <a href="/logout">Cerrar sesión</a>
+    </div>
+    <span class="nav-title">📊 Historial de Ventas</span>
+</nav>
+
+<div class="page">
+
+    <!-- ── Stats del DÍA (se resetean a medianoche) ── -->
+    <p class="dia-label">📅 Resumen de hoy</p>
+    <div class="resumen">
+        <div class="stat-card hoy">
+            <div class="valor">{{ ventas_hoy | length }}</div>
+            <div class="label">Vendidos hoy</div>
+        </div>
+        <div class="stat-card hoy">
+            <div class="valor">{{ "%.2f" | format(total_hoy) }} Bs.</div>
+            <div class="label">Ingresos de hoy</div>
+        </div>
+        {% if ventas_hoy %}
+        <div class="stat-card hoy">
+            <div class="valor">{{ ventas_hoy[-1].fecha_venta.strftime('%H:%M') }}</div>
+            <div class="label">Última venta hoy</div>
+        </div>
+        {% else %}
+        <div class="stat-card">
+            <div class="valor" style="font-size:1.2rem;color:#94a3b8">Sin ventas</div>
+            <div class="label">por ahora hoy</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ── Botón imprimir ── -->
+    <div class="toolbar">
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Exportar PDF</button>
+    </div>
+
+    <!-- Solo en impresión -->
+    <div class="print-header">
+        <h1>📋 Reporte de Ventas</h1>
+        <p>Total registros: {{ ventas | length }} — Ingresos totales: {{ "%.2f" | format(ventas | sum(attribute='precio_vendido')) }} Bs.</p>
+    </div>
+
+    <!-- ── Historial completo ── -->
+    <div class="section">
+        <h2>📋 Historial completo ({{ ventas | length }} registros)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Foto</th>
+                    <th>Producto</th>
+                    <th>Referencia</th>
+                    <th>Categoría</th>
+                    <th>Precio vendido</th>
+                    <th>Fecha y hora</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in ventas %}
+                <tr>
+                    <td data-label="#">{{ v.id_venta }}</td>
+                    <td data-label="Foto">
+                        {% if v.foto_principal %}
+                        <img src="{{ url_for('static', filename='uploads/' + v.foto_principal) }}" alt="{{ v.nombre }}">
+                        {% endif %}
+                    </td>
+                    <td data-label="Producto">{{ v.nombre }}</td>
+                    <td data-label="Referencia">{{ v.referencia }}</td>
+                    <td data-label="Categoría">{{ v.categoria or '—' }}</td>
+                    <td data-label="Precio"><strong>{{ v.precio_vendido }} Bs.</strong></td>
+                    <td data-label="Fecha">{{ v.fecha_venta.strftime('%d/%m/%Y %H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="empty-row">Aún no hay ventas registradas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% set total_all = namespace(v=0) %}
+        {% for v in ventas %}{% set total_all.v = total_all.v + v.precio_vendido %}{% endfor %}
+        <div class="print-totales">
+            Total acumulado: {{ "%.2f" | format(total_all.v) }} Bs.
+        </div>
+    </div>
+
+    <div class="print-footer">
+        Reporte generado automáticamente — {{ ventas | length }} ventas registradas
+    </div>
+
+</div>
+</body>
+</html>
